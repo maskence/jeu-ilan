@@ -299,6 +299,12 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.78, 0.86, 1)
 text = "No counter"
 
+[node name="ArmorNote" type="Label" parent="HUD/Controls/BattleForecast/Margin/Details"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81, 0.56, 1)
+autowrap_mode = 3
+
 [node name="TerrainInfo" type="PanelContainer" parent="HUD/Controls"]
 anchor_top = 1.0
 anchor_right = 1.0

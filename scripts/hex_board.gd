@@ -39,6 +39,7 @@ class Unit:
 	var equipped_armor: ArmorDefinition
 	var weaknesses: Array[String] = []
 	var actions_done: bool = false
+	var last_move_hexes: int = 0
 
 	func _init(id: int, cell: Vector2i, definition: CharacterDefinition, is_enemy: bool) -> void:
 		number = id
@@ -77,6 +78,12 @@ class Unit:
 	func attack_damage() -> int:
 		return furie + (equipped_weapon.attack if equipped_weapon != null else 0)
 
+	func movement_damage(planned_hexes: int = 0) -> int:
+		if equipped_armor == null:
+			return 0
+		var distance: int = planned_hexes if planned_hexes > 0 else last_move_hexes
+		return distance * equipped_armor.damage_per_hex_moved
+
 	func effective_weight(vaillance_bonus: int = 0) -> int:
 		if equipped_weapon == null or vaillance + vaillance_bonus > equipped_weapon.weight:
 			return 0
@@ -96,7 +103,7 @@ class Strike:
 	var terrain_damage: int
 	var type_advantage: int
 
-	func _init(source: Unit, defender: Unit, rear: bool, counter: bool, source_terrain: String, target_terrain: String) -> void:
+	func _init(source: Unit, defender: Unit, rear: bool, counter: bool, source_terrain: String, target_terrain: String, movement_bonus: int = 0) -> void:
 		attacker = source
 		target = defender
 		is_counter = counter
@@ -110,7 +117,8 @@ class Strike:
 		var steam_penalty: int = 20 if target_terrain == Terrain.STEAM else 0
 		var defender_priority: int = defender.priority(defender_bonus, defender.advantage_against(source))
 		hit_chance = clampi(accuracy - defender_priority - source.effective_weight(source_bonus) - steam_penalty, 0, 100)
-		damage = maxi(0, source.attack_damage() + (1 if rear else 0) + 4 * type_advantage - defender.vaillance - defender_bonus)
+		var raw_damage: int = source.attack_damage() + (1 if rear else 0) + 4 * type_advantage + movement_bonus
+		damage = maxi(0, raw_damage - defender.vaillance - defender_bonus)
 		var miasma_count: int = int(source_terrain == Terrain.MIASMA) + int(target_terrain == Terrain.MIASMA)
 		terrain_damage = miasma_count * floori(defender.max_hp * 0.15)
 		damage += terrain_damage
@@ -176,6 +184,7 @@ var tile_uvs := PackedVector2Array()
 @onready var forecast_comparison: GridContainer = $"../HUD/Controls/BattleForecast/Margin/Details/Comparison"
 @onready var forecast_order: HBoxContainer = $"../HUD/Controls/BattleForecast/Margin/Details/Order"
 @onready var forecast_counter_note: Label = $"../HUD/Controls/BattleForecast/Margin/Details/CounterNote"
+@onready var forecast_armor_note: Label = $"../HUD/Controls/BattleForecast/Margin/Details/ArmorNote"
 
 
 func _ready() -> void:
@@ -243,6 +252,8 @@ func _update_info_panel() -> void:
 		weapon_text.text += "\nWeight penalty %d" % unit.effective_weight(vaillance_bonus)
 	if unit.equipped_armor != null:
 		weapon_text.text += "\n%s" % unit.equipped_armor.armor_name
+		if unit.equipped_armor.damage_per_hex_moved > 0:
+			weapon_text.text += "\nNext opening strike +%d damage" % unit.movement_damage()
 	if not unit.weaknesses.is_empty():
 		weapon_text.text += "\nWeak to %s" % ", ".join(unit.weaknesses)
 
@@ -392,9 +403,18 @@ func _update_battle_forecast() -> void:
 	if not forecast_panel.visible:
 		return
 	var attack_hex: Vector2i = selected_unit.hex if preview_path.is_empty() else preview_path[-1]
-	var exchange: Exchange = _plan_exchange(selected_unit, preview_target, attack_hex)
+	var planned_hexes: int = preview_path.size()
+	var movement_bonus: int = selected_unit.movement_damage(planned_hexes)
+	var exchange: Exchange = _plan_exchange(selected_unit, preview_target, attack_hex, planned_hexes)
 	_set_forecast_column("Ally", exchange.opening, true)
 	_set_forecast_column("Enemy", exchange.counter, exchange.counter_eligible)
+	forecast_armor_note.visible = movement_bonus > 0
+	if forecast_armor_note.visible:
+		forecast_armor_note.text = "%s · +%d damage on opening strike" % [
+			selected_unit.equipped_armor.armor_name, movement_bonus
+		]
+		if exchange.follow_up:
+			forecast_armor_note.text += "\nFollow-up damage · %d" % exchange.strikes[-1].damage
 
 	for index in range(forecast_order.get_child_count()):
 		var slot: PanelContainer = forecast_order.get_child(index)
@@ -733,6 +753,8 @@ func _animate_path(unit: Unit, path: Array[Vector2i], duration: float) -> void:
 		tween.tween_method(_set_unit_position.bind(unit), unit.position, hex_to_pixel(step), duration)
 		await tween.finished
 		unit.hex = step
+	if not path.is_empty():
+		unit.last_move_hexes = path.size()
 
 
 func move_unit(target: Vector2i) -> void:
@@ -800,7 +822,7 @@ func attack_unit(target: Unit) -> void:
 	_update_status()
 
 
-func _plan_exchange(attacker: Unit, defender: Unit, attack_hex: Vector2i) -> Exchange:
+func _plan_exchange(attacker: Unit, defender: Unit, attack_hex: Vector2i, planned_hexes: int = 0) -> Exchange:
 	var exchange := Exchange.new()
 	var defender_direction: int = _facing_toward(hex_to_pixel(defender.hex), hex_to_pixel(attack_hex), defender.facing)
 	var rear: bool = defender_direction == (defender.facing + 3) % 6
@@ -808,7 +830,8 @@ func _plan_exchange(attacker: Unit, defender: Unit, attack_hex: Vector2i) -> Exc
 	var target_terrain: String = cells[defender.hex]
 	var source_bonus: int = 4 if source_terrain == Terrain.ENTRENCHMENT else 0
 	var defender_bonus: int = 4 if target_terrain == Terrain.ENTRENCHMENT else 0
-	exchange.opening = Strike.new(attacker, defender, rear, false, source_terrain, target_terrain)
+	var movement_bonus: int = attacker.movement_damage(planned_hexes)
+	exchange.opening = Strike.new(attacker, defender, rear, false, source_terrain, target_terrain, movement_bonus)
 	# The initiator faces the defender during the exchange, exposing no rear to the counter.
 	exchange.counter = Strike.new(defender, attacker, false, true, target_terrain, source_terrain)
 	var counter_score: int = defender.vaillance + defender_bonus + defender.character.elan - attacker.character.temperance
@@ -823,12 +846,13 @@ func _plan_exchange(attacker: Unit, defender: Unit, attack_hex: Vector2i) -> Exc
 	if exchange.counter_eligible and not defender_first:
 		exchange.strikes.append(exchange.counter)
 	if exchange.follow_up:
-		exchange.strikes.append(exchange.opening)
+		exchange.strikes.append(Strike.new(attacker, defender, rear, false, source_terrain, target_terrain))
 	return exchange
 
 
 func _resolve_attack(attacker: Unit, target: Unit) -> void:
 	var exchange: Exchange = _plan_exchange(attacker, target, attacker.hex)
+	attacker.last_move_hexes = 0
 	attacker.facing = _facing_toward(attacker.position, target.position, attacker.facing)
 	attacker.actions_done = true
 	attacker.movement = 0

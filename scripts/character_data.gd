@@ -16,7 +16,7 @@ const EquipmentRules = preload("res://scripts/equipment_rules.gd")
 @export var weapons: Array[WeaponDefinition] = []
 ## Slot numbers start at 1. Slots beyond the class limit and forbidden weapon categories leave the unit unarmed.
 @export_range(1, 3, 1) var equipped_weapon_slot: int = 1
-## Armor outside this class's permitted category is ignored.
+## Eligible armor must match the class's category or name the class as an exception.
 @export var armor: ArmorDefinition
 
 @export_group("Stats")
@@ -46,7 +46,7 @@ func active_weapon() -> WeaponDefinition:
 
 func active_armor() -> ArmorDefinition:
 	var rules: Dictionary = EquipmentRules.CLASSES.get(role, {})
-	if armor != null and (rules.is_empty() or armor.category == rules["armor"]):
+	if armor != null and (rules.is_empty() or armor.category == rules["armor"] or role in armor.allowed_role_exceptions):
 		return armor
 	return null
 

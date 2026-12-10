@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://scripts/weapon_data.gd" id="weapon_type"]
 [ext_resource type="Resource" path="res://weapons/swarm.tres" id="w0"]
 [ext_resource type="Resource" path="res://weapons/fire_breath.tres" id="w1"]
-[ext_resource type="Resource" path="res://armor/bandit_brigandine.tres" id="armor"]
+[ext_resource type="Resource" path="res://armor/cavalry_fatigues.tres" id="armor"]
 
 [resource]
 resource_name = "Red 3 · Poursuiveur"

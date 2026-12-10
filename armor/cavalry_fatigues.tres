@@ -8,3 +8,5 @@ script = ExtResource("1")
 armor_name = "Treillis de Cavalier"
 category = "Légère"
 weaknesses = Array[String](["Tranchant", "Perçant"])
+allowed_role_exceptions = Array[String](["Menace"])
+damage_per_hex_moved = 1
