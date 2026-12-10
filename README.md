@@ -8,11 +8,11 @@ A turn-based tactics prototype on a hex grid, built with Godot and GDScript.
 4. Open the project and press **F5** to play.
 
 Select an ally to see its movement and attack reach. Hover over a reachable
-enemy for the battle forecast, then click to attack. Use **End Turn** when your
-team is ready.
+enemy for the battle forecast, then click to attack. Defeat every enemy to win.
+Use **End Turn** when your team is ready. Hover over a hex to read its terrain rules.
 
 - Edit character stats and equipment in the Inspector using the files in `characters/`.
-- Edit weapon stats using the files in `weapons/`.
-- The prototype's board size and starting positions are in `scripts/hex_board.gd`. Open `main.tscn` to edit the scene and HUD.
+- Edit weapon stats, range, and damage type in `weapons/`. Armor categories and weaknesses are in `armor/`.
+- The map layout is in `scripts/wia_terrain.gd`, and starting positions are in `scripts/hex_board.gd`. Open `main.tscn` to edit the scene and HUD.
 
 See [SETUP.md](SETUP.md) for more on the character stats and the local launcher.

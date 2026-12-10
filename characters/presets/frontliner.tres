@@ -6,6 +6,7 @@
 resource_name = "Frontliner"
 script = ExtResource("1")
 character_name = "Frontliner"
+role = "Frontliner"
 puissance = 18
 vaillance = 6
 furie = 4

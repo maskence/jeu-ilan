@@ -3,9 +3,15 @@
 [ext_resource type="Script" path="res://scripts/weapon_data.gd" id="1"]
 
 [resource]
-resource_name = "Iron Sword"
+resource_name = "Sabre de fer"
 script = ExtResource("1")
-weapon_name = "Iron Sword"
+weapon_name = "Sabre de fer"
+category = "Épée"
+damage_type = "Tranchant"
+attack_range = 1
+equipped_weaknesses = Array[String]([])
+type_bonus_multiplier = 1
 attack = 4
-precision = 95
-weight = 1
+precision = 85
+crit = 5
+weight = 5

@@ -35,8 +35,10 @@ shared through Git; each developer installs the editor separately.
 ## Editing individual characters
 
 In Godot's **FileSystem** panel, open a character resource under
-`res://characters/`. Each file has its own name, portrait, equipped weapon,
-attack range, and stats. The current test battle has five units per side.
+`res://characters/`. Each file has its own name, portrait, equipment, and stats.
+In **Equipment**, set the character's role, weapon list, active weapon slot
+(starting at 1), and armor. The class limits weapon slots and allowed
+weapon and armor categories. The current test battle has five units per side.
 To start a new character from a level-1 preset, duplicate a resource from
 `res://characters/presets/`, then edit the copy in the **Inspector**.
 
@@ -49,7 +51,9 @@ Weight and defender Tempérance.
 
 The Battle Forecast shows attack order, damage, hit chance, and crit chance.
 Rear attacks gain 10 hit and 1 damage. Criticals double damage after Vaillance.
-Edit weapon ATK, precision, Weight, and Crit in `res://weapons/`.
+Edit weapon ATK, precision, Weight, Crit, range, and type in `res://weapons/`.
+Edit armor weaknesses in `res://armor/`. Matching a weakness grants 10 priority,
+15 percentage points of hit chance, and 4 damage. Essaim doubles those bonuses.
 Save the resource after editing, then stop and restart the game to apply it.
 
 Current HP, remaining movement, facing, and spent actions are separate battle

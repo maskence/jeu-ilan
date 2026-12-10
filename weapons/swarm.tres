@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon_data.gd" id="1"]
+
+[resource]
+resource_name = "Essaim"
+script = ExtResource("1")
+weapon_name = "Essaim"
+category = "Tome monstrueux"
+damage_type = "Anti-cuirassé"
+attack_range = 1
+equipped_weaknesses = Array[String](["Tranchant", "Feu"])
+type_bonus_multiplier = 2
+attack = 4
+precision = 75
+crit = 10
+weight = 2

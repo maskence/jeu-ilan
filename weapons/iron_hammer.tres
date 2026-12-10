@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon_data.gd" id="1"]
+
+[resource]
+resource_name = "Marteau de fer"
+script = ExtResource("1")
+weapon_name = "Marteau de fer"
+category = "Masse"
+damage_type = "Contondant"
+attack_range = 1
+equipped_weaknesses = Array[String]([])
+type_bonus_multiplier = 1
+attack = 5
+precision = 85
+crit = 0
+weight = 5

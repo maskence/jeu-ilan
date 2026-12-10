@@ -2,18 +2,23 @@
 
 [ext_resource type="Script" path="res://scripts/character_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/red_portrait.svg" id="2"]
-[ext_resource type="Resource" path="res://weapons/iron_sword.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/weapon_data.gd" id="weapon_type"]
+[ext_resource type="Resource" path="res://weapons/iron_sword.tres" id="w0"]
+[ext_resource type="Resource" path="res://weapons/iron_hammer.tres" id="w1"]
+[ext_resource type="Resource" path="res://armor/wolf_plate.tres" id="armor"]
 
 [resource]
 resource_name = "Red 5 · Menace"
 script = ExtResource("1")
 character_name = "Red 5 · Menace"
+flying = true
 portrait = ExtResource("2")
-equipped_weapon = ExtResource("3")
-attack_range = 1
+role = "Menace"
+weapons = Array[ExtResource("weapon_type")]([ExtResource("w0"), ExtResource("w1")])
+armor = ExtResource("armor")
 puissance = 22
-vaillance = 8
-furie = 8
+vaillance = 6
+furie = 4
 dexterite = 8
 temperance = 4
 elan = 2

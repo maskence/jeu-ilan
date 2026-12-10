@@ -2,15 +2,19 @@
 
 [ext_resource type="Script" path="res://scripts/character_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/red_portrait.svg" id="2"]
-[ext_resource type="Resource" path="res://weapons/iron_sword.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/weapon_data.gd" id="weapon_type"]
+[ext_resource type="Resource" path="res://weapons/agony.tres" id="w0"]
+[ext_resource type="Resource" path="res://weapons/gust.tres" id="w1"]
+[ext_resource type="Resource" path="res://armor/trench_coat.tres" id="armor"]
 
 [resource]
 resource_name = "Red 2 · Disruptif"
 script = ExtResource("1")
 character_name = "Red 2 · Disruptif"
 portrait = ExtResource("2")
-equipped_weapon = ExtResource("3")
-attack_range = 1
+role = "Disruptif"
+weapons = Array[ExtResource("weapon_type")]([ExtResource("w0"), ExtResource("w1")])
+armor = ExtResource("armor")
 puissance = 12
 vaillance = 2
 furie = 5

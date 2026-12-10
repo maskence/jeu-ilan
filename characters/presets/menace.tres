@@ -6,9 +6,11 @@
 resource_name = "Menace"
 script = ExtResource("1")
 character_name = "Menace"
+role = "Menace"
+flying = true
 puissance = 22
-vaillance = 8
-furie = 8
+vaillance = 6
+furie = 4
 dexterite = 8
 temperance = 4
 elan = 2

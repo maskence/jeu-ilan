@@ -6,6 +6,7 @@
 resource_name = "Médic"
 script = ExtResource("1")
 character_name = "Médic"
+role = "Médic"
 puissance = 12
 vaillance = 2
 furie = 1

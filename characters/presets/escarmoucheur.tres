@@ -6,6 +6,7 @@
 resource_name = "Escarmoucheur"
 script = ExtResource("1")
 character_name = "Escarmoucheur"
+role = "Escarmoucheur"
 puissance = 16
 vaillance = 4
 furie = 8

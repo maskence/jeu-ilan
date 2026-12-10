@@ -6,6 +6,8 @@
 resource_name = "Poursuiveur"
 script = ExtResource("1")
 character_name = "Poursuiveur"
+role = "Poursuiveur"
+flying = true
 puissance = 18
 vaillance = 5
 furie = 4

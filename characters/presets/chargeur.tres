@@ -6,6 +6,8 @@
 resource_name = "Chargeur"
 script = ExtResource("1")
 character_name = "Chargeur"
+role = "Chargeur"
+flying = true
 puissance = 14
 vaillance = 4
 furie = 6

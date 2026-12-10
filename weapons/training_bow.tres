@@ -6,6 +6,7 @@
 resource_name = "Training Bow"
 script = ExtResource("1")
 weapon_name = "Training Bow"
+attack_range = 2
 attack = 4
 precision = 90
 weight = 2

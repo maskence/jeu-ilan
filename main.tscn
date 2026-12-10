@@ -33,6 +33,10 @@ corner_radius_bottom_left = 5
 [node name="Board" type="Node2D" parent="." unique_id=30957738]
 script = ExtResource("1")
 
+[node name="TerrainCanvas" type="Node2D" parent="Board"]
+show_behind_parent = true
+texture_filter = 4
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1622884121]
 
 [node name="Controls" type="Control" parent="HUD" unique_id=1916850646]
@@ -43,6 +47,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="TopBar" type="ColorRect" parent="HUD/Controls"]
+anchor_right = 1.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.13, 1)
+
+[node name="BottomBar" type="ColorRect" parent="HUD/Controls"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -156.0
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.13, 1)
 
 [node name="Instructions" type="Label" parent="HUD/Controls" unique_id=1425641903]
 layout_mode = 0
@@ -280,6 +298,44 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.78, 0.86, 1)
 text = "No counter"
+
+[node name="TerrainInfo" type="PanelContainer" parent="HUD/Controls"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -146.0
+offset_right = -24.0
+offset_bottom = -10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("InfoStyle")
+
+[node name="Margin" type="MarginContainer" parent="HUD/Controls/TerrainInfo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Details" type="VBoxContainer" parent="HUD/Controls/TerrainInfo/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TileName" type="Label" parent="HUD/Controls/TerrainInfo/Margin/Details"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81, 0.56, 1)
+theme_override_font_sizes/font_size = 30
+text = "Terrain"
+
+[node name="Effect" type="Label" parent="HUD/Controls/TerrainInfo/Margin/Details"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+text = "Hover a hex to see its effect. Scroll to zoom the map."
 
 [node name="EndTurn" type="Button" parent="HUD/Controls" unique_id=856858362]
 layout_mode = 0

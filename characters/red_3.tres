@@ -2,15 +2,20 @@
 
 [ext_resource type="Script" path="res://scripts/character_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/red_portrait.svg" id="2"]
-[ext_resource type="Resource" path="res://weapons/iron_sword.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/weapon_data.gd" id="weapon_type"]
+[ext_resource type="Resource" path="res://weapons/swarm.tres" id="w0"]
+[ext_resource type="Resource" path="res://weapons/fire_breath.tres" id="w1"]
+[ext_resource type="Resource" path="res://armor/bandit_brigandine.tres" id="armor"]
 
 [resource]
 resource_name = "Red 3 · Poursuiveur"
 script = ExtResource("1")
 character_name = "Red 3 · Poursuiveur"
+flying = true
 portrait = ExtResource("2")
-equipped_weapon = ExtResource("3")
-attack_range = 1
+role = "Poursuiveur"
+weapons = Array[ExtResource("weapon_type")]([ExtResource("w0"), ExtResource("w1")])
+armor = ExtResource("armor")
 puissance = 18
 vaillance = 5
 furie = 4

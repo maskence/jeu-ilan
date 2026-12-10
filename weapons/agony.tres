@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon_data.gd" id="1"]
+
+[resource]
+resource_name = "Agonie"
+script = ExtResource("1")
+weapon_name = "Agonie"
+category = "Tome"
+damage_type = "Feu"
+attack_range = 2
+equipped_weaknesses = Array[String]([])
+type_bonus_multiplier = 1
+attack = 3
+precision = 75
+crit = 0
+weight = 1

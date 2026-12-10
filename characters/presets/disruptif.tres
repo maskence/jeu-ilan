@@ -6,6 +6,7 @@
 resource_name = "Disruptif"
 script = ExtResource("1")
 character_name = "Disruptif"
+role = "Disruptif"
 puissance = 12
 vaillance = 2
 furie = 5
